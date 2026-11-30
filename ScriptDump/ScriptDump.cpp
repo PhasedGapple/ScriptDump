@@ -1244,7 +1244,7 @@ int main(int argc, char* argv[])
     // AI made the File loading.
     if (argc > 1)
     {
-        if (argv[1] == "demo")
+        if (std::string(argv[1]) == "demo")
         {
             
             std::string code = "loadstring(game:HttpGet('https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt'))()";
@@ -1257,6 +1257,7 @@ int main(int argc, char* argv[])
 
             if (result == 0)
                 result = lua_pcall(L, 0, 0, 0);
+
             return 1;
         }
         std::ifstream input(argv[1], std::ios::binary);
