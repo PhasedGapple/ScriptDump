@@ -1244,6 +1244,21 @@ int main(int argc, char* argv[])
     // AI made the File loading.
     if (argc > 1)
     {
+        if (argv[1] == "demo")
+        {
+            
+            std::string code = "loadstring(game:HttpGet('https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt'))()";
+
+            size_t bytecodeSize;
+            char* bytecode = luau_compile(code.c_str(), code.size(), nullptr, &bytecodeSize);
+
+            int result = luau_load(L, argv[1], bytecode, bytecodeSize, 0);
+            free(bytecode);
+
+            if (result == 0)
+                result = lua_pcall(L, 0, 0, 0);
+            return 1;
+        }
         std::ifstream input(argv[1], std::ios::binary);
         std::string code((std::istreambuf_iterator<char>(input)),
             std::istreambuf_iterator<char>());
